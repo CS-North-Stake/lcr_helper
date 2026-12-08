@@ -43,6 +43,13 @@ function fixOrganizationName(calling, organization) {
   if (calling === 'Young Women Class Adviser' || calling === 'Young Women Specialist') {
     return 'Young Women';
   }
+  // Wards name Primary's activity classes freely ("Primary Activities -
+  // Boys 1", "- Older Girls", ...). Sort leaders into one Boys and one
+  // Girls org; a class naming neither keeps its own org.
+  if (calling === 'Valiant Activities Leader') {
+    if (/boys/i.test(organization)) return 'Primary Activities - Boys';
+    if (/girls/i.test(organization)) return 'Primary Activities - Girls';
+  }
   return organization;
 }
 

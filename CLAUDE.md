@@ -104,6 +104,9 @@ A second, independent content-script entry lives alongside it:
   - "{Priests,Teachers,Deacons} Quorum Specialist" + "Young Men Specialist" → "Aaronic Priesthood Specialist"
   - Aaronic Priesthood callings roll up to org "Aaronic Priesthood"
   - Young Women Class Adviser / Young Women Specialist roll up to org "Young Women"
+  - Valiant Activities Leader rolls up to org "Primary Activities - Boys"
+    or "- Girls" by whether its class name contains "boys" / "girls"
+    (case-insensitive); a class naming neither keeps its own org
   Add new rules here rather than at call sites.
 - **Button injection is MutationObserver-driven.** LCR is a SPA; the
   header button group (`BUTTON_ANCHOR_SELECTOR`) can appear/disappear.

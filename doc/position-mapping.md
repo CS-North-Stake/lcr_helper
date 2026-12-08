@@ -19,6 +19,7 @@ Examples:
 - `Elders Quorum Presidency:Elders-Quorum-First-Counselor`
 - `Aaronic Priesthood:Aaronic-Priesthood-Advisors`
 - `Young Women:Young-Women-Specialist`
+- `Primary Activities - Boys:Valiant-Activities-Leader`
 
 The id is constructed by
 [`extension/common.js::mergeCallings`](../extension/common.js). See the
@@ -57,6 +58,8 @@ Some sheet labels don't match the natural derivation. That's what
 | Young Women Advisors | `Young Women:Young-Women-Class-Adviser` |
 | Aaronic Priesthood Specialists | `Aaronic Priesthood:Aaronic-Priesthood-Specialist` |
 | Email Communication Specialist / Bulletin | `Technology:Email-Communication-Specialist` |
+| Activity Leaders - Boys | `Primary Activities - Boys:Valiant-Activities-Leader` |
+| Activity Leaders - Girls | `Primary Activities - Girls:Valiant-Activities-Leader` |
 
 Rules:
 

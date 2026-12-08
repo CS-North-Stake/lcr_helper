@@ -43,6 +43,8 @@ const SYSTEM_FILTERS = [
       "Primary Presidency:Primary-First-Counselor",
       "Primary Presidency:Primary-Second-Counselor",
       "Primary Presidency:Primary-Secretary",
+      "Primary Activities - Boys:Valiant-Activities-Leader",
+      "Primary Activities - Girls:Valiant-Activities-Leader",
       "Ward Missionaries:Ward-Mission-Leader",
       "Ward Missionaries:Assistant-Ward-Mission-Leader",
       "Temple and Family History:Ward-Temple-and-Family-History-Leader",

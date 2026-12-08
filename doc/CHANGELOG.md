@@ -7,6 +7,24 @@ Entries are grouped by date; newest first. Each bullet names the
 subsystem touched (`extension/`, `calling_sheet/`, `doc/`, or root) and
 describes the change in one line.
 
+## 2026-12-07 — Primary activity leaders (boys / girls) in the Email Alias Filter — extension version 1.4.0.6
+
+LCR files Primary activity leaders as *Valiant Activities Leader* under
+per-ward class orgs whose names vary ("Primary Activities - Boys",
+"- Boys 1", "- Older Girls", ...), so no single id could be selected.
+
+- `extension/common.js`: `fixOrganizationName` rolls *Valiant Activities
+  Leader* up to org "Primary Activities - Boys" or "- Girls" by whether
+  the class name contains "boys" / "girls" (case-insensitive). Other
+  class names are left alone.
+- `extension/generated-table-script.js`: add
+  `Primary Activities - Boys:Valiant-Activities-Leader` and
+  `Primary Activities - Girls:Valiant-Activities-Leader` to
+  `SYSTEM_FILTERS["Email Alias Filter"]`.
+- `extension/manifest.json`: version 1.4.0.6.
+- Root `CLAUDE.md`, `doc/position-mapping.md`: document the rule, the
+  ids, and the *Activity Leaders - Boys / - Girls* overrides.
+
 ## 2026-10-26 — re-anchor Extract Callings button (1.4.0.4); gate it on a single loaded unit (1.4.0.5) — extension version 1.4.0.5
 
 LCR's redesign of `mlt/orgs` removed `#role-picker-container`, so the
