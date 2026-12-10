@@ -20,6 +20,19 @@ Found") and in the Groups UI, so such members were never added.
 - `email_forwarding_sync/email_forwarding_sync.gs`: add `debug_sendEmail`,
   which existed only in the deployed copy, so the repo matches it.
 
+### Gmail dots and googlemail.com in group sync
+
+Google stores a Gmail member under the account's own spelling
+(`mason.urmston@gmail.com` is stored as `masonurmston@gmail.com`), so the
+sync removed and re-added such members on every run.
+
+- `email_forwarding_sync/email_forwarding_sync.gs`: new `memberKey`
+  compares `@gmail.com` / `@googlemail.com` addresses without dots or
+  `+tag` and as `@gmail.com`; `Group.hasMember` / `isNoEmailMember` and
+  `syncGroup`'s add / remove checks use it. Addresses are still sent to
+  Google as written (dots kept); the `+tag` strip now covers
+  `@googlemail.com` too.
+
 ## 2026-12-07 — Primary activity leaders (boys / girls) in the Email Alias Filter — extension version 1.4.0.6
 
 LCR files Primary activity leaders as *Valiant Activities Leader* under

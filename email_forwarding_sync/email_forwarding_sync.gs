@@ -296,7 +296,7 @@ function syncGroup(groupUpdate, groups) {
     // Delete removed members
     for (var i = 0; i < group.members.length; ++i) {
       var member = group.members[i];
-      if (!groupUpdate.members.contains(member)) {
+      if (!groupUpdate.hasMember(member)) {
         removeGroupMember(groupUpdate.groupId, member);
       }
     }
@@ -304,7 +304,7 @@ function syncGroup(groupUpdate, groups) {
     // Add new members
     for (var i = 0; i < groupUpdate.members.length; ++i) {
       var member = groupUpdate.members[i];
-      if (group.members.contains(member)) {
+      if (group.hasMember(member)) {
         //Logger.log('%s is already a member of %s', member, groupUpdate.groupId);
       } else {
         addGroupMember(groupUpdate, member);
@@ -774,17 +774,40 @@ Group.prototype.addMember = function(email, noEmail) {
   email = email.toLowerCase().trim();
   // Google Groups refuses Gmail +tag addresses ("jdaxhaslam+church@gmail.com");
   // Gmail ignores the tag anyway, so file the plain address.
-  email = email.replace(/^([^+@]+)\+[^@]*@gmail\.com$/, '$1@gmail.com');
-  if (!this.members.contains(email)) {
+  email = email.replace(/^([^+@]+)\+[^@]*@(gmail|googlemail)\.com$/, '$1@$2.com');
+  if (!this.hasMember(email)) {
     this.members.push(email);
   }
-  if (noEmail && !this.noEmailMembers.contains(email)) {
+  if (noEmail && !this.isNoEmailMember(email)) {
     this.noEmailMembers.push(email);
   }
 }
 
+Group.prototype.hasMember = function(email) {
+  return containsMemberKey(this.members, email);
+}
+
 Group.prototype.isNoEmailMember = function(email) {
-  return this.noEmailMembers.contains(email);
+  return containsMemberKey(this.noEmailMembers, email);
+}
+
+// Gmail ignores dots and +tags, and Google stores members under the
+// account's own spelling (mason.urmston@ is stored as masonurmston@), so
+// compare gmail / googlemail addresses on that reduced form. Only for
+// comparison: addresses are still sent to Google as written.
+function memberKey(email) {
+  var m = email.match(/^([^+@]+)(\+[^@]*)?@(gmail|googlemail)\.com$/);
+  return m ? m[1].replace(/\./g, '') + '@gmail.com' : email;
+}
+
+function containsMemberKey(emails, email) {
+  var key = memberKey(email);
+  for (var i = 0; i < emails.length; ++i) {
+    if (memberKey(emails[i]) === key) {
+      return true;
+    }
+  }
+  return false;
 }
 
 Group.prototype.toString = function() {
