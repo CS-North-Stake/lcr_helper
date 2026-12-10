@@ -277,7 +277,7 @@ async function fetchMemberEmails(callings) {
   uniqueUuids.forEach((uuid, i) => emailByUuid.set(uuid, emails[i]));
 
   for (const calling of callings) {
-    calling.email = calling.memberProfileNumber ? emailByUuid.get(calling.memberProfileNumber) : '';
+    calling.email = calling.memberProfileNumber ? fixEmail(emailByUuid.get(calling.memberProfileNumber)) : '';
   }
   return callings;
 }

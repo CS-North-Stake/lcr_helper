@@ -33,6 +33,19 @@ sync removed and re-added such members on every run.
   Google as written (dots kept); the `+tag` strip now covers
   `@googlemail.com` too.
 
+### Repeated top-level domain in LCR emails — extension version 1.4.0.7
+
+LCR has an address ending `@gmail.com.com` that the member won't fix; each
+import put it back over the corrected sheet cell.
+
+- `extension/common.js`: new `fixEmail` collapses a repeated top-level
+  domain (`name@gmail.com.com` → `name@gmail.com`).
+- `extension/content-script.js`: `fetchMemberEmails` passes every fetched
+  address through `fixEmail`, so the table, the copy and the import all
+  see the repaired address.
+- `extension/manifest.json`: version 1.4.0.7.
+- Root `CLAUDE.md`: list `fixEmail` among `common.js`'s helpers.
+
 ## 2026-12-07 — Primary activity leaders (boys / girls) in the Email Alias Filter — extension version 1.4.0.6
 
 LCR files Primary activity leaders as *Valiant Activities Leader* under

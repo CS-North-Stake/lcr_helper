@@ -54,6 +54,17 @@ function fixOrganizationName(calling, organization) {
 }
 
 /**
+ * Repairs typos in an LCR email address that the member can't be relied
+ * on to fix: a repeated top-level domain ("name@gmail.com.com") collapses
+ * to one ("name@gmail.com"). Anything else, sentinels included, passes
+ * through unchanged.
+ */
+function fixEmail(email) {
+  if (!email) return email;
+  return email.trim().replace(/(\.[a-z]{2,})\1+$/i, '$1');
+}
+
+/**
  * Sentinel strings the email-fetching code uses when an address is
  * unavailable. These are treated as "no email" for merging.
  */

@@ -75,7 +75,7 @@ A second, independent content-script entry lives alongside it:
 | `interceptor.js` | Page-world fetch wrapper. |
 | `content-script.js` | Button injection via `MutationObserver` into `.page-container__button-container` (`BUTTON_ANCHOR_SELECTOR`); email fetching; ward-name scraping. |
 | `constants.js` | Shared string constants (event name, message action, storage keys, table page name). Loaded by the content script, the service worker (`importScripts`), and `callings-table.html`; not by `interceptor.js`, which re-declares the one string it needs. |
-| `common.js` | Shared between content script and callings-table page. `fixCallingName`, `fixOrganizationName`, `mergeCallings`. **Cannot depend on `chrome.*` or any specific DOM.** |
+| `common.js` | Shared between content script and callings-table page. `fixCallingName`, `fixOrganizationName`, `fixEmail` (repairs LCR email typos such as `gmail.com.com`), `mergeCallings`. **Cannot depend on `chrome.*` or any specific DOM.** |
 | `utils.js` | Style injection helpers. |
 | `callings-table.html` | Scaffold for the generated page: header, filter controls, table, modal containers, toast container. |
 | `callings-table.css` | Existing table styles. |
