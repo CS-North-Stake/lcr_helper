@@ -7,6 +7,19 @@ Entries are grouped by date; newest first. Each bullet names the
 subsystem touched (`extension/`, `calling_sheet/`, `doc/`, or root) and
 describes the change in one line.
 
+## 2026-12-09 — Gmail +tag addresses in group sync
+
+Google Groups refuses a Gmail address with a `+tag`
+(`name+tag@gmail.com`), both through the Directory API ("Resource Not
+Found") and in the Groups UI, so such members were never added.
+
+- `email_forwarding_sync/email_forwarding_sync.gs`: `Group.addMember`
+  strips the `+tag` from `@gmail.com` addresses, for sheet and Google
+  members alike, so the plain address is added and comparisons agree.
+  It also skips duplicates, so `x@` and `x+tag@` on one row add once.
+- `email_forwarding_sync/email_forwarding_sync.gs`: add `debug_sendEmail`,
+  which existed only in the deployed copy, so the repo matches it.
+
 ## 2026-12-07 — Primary activity leaders (boys / girls) in the Email Alias Filter — extension version 1.4.0.6
 
 LCR files Primary activity leaders as *Valiant Activities Leader* under

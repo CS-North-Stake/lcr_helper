@@ -72,6 +72,10 @@ function debug_logHistory() {
   logHistory('Test');
 }
 
+function debug_sendEmail() {
+  sendEmail('tad.e.smith@gmail.com', 'Testing Email Forwarding Addresses Sync', 'Ensuring that it sends the email correctly');
+}
+
 /**
  * NOTE: This function is automatically called everyday @ 4am.
  *
@@ -768,8 +772,13 @@ function Group(groupId, unit, position, org) {
 
 Group.prototype.addMember = function(email, noEmail) {
   email = email.toLowerCase().trim();
-  this.members.push(email);
-  if (noEmail) {
+  // Google Groups refuses Gmail +tag addresses ("jdaxhaslam+church@gmail.com");
+  // Gmail ignores the tag anyway, so file the plain address.
+  email = email.replace(/^([^+@]+)\+[^@]*@gmail\.com$/, '$1@gmail.com');
+  if (!this.members.contains(email)) {
+    this.members.push(email);
+  }
+  if (noEmail && !this.noEmailMembers.contains(email)) {
     this.noEmailMembers.push(email);
   }
 }
