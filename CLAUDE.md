@@ -9,7 +9,7 @@ Three sibling subsystems plus a shared documentation tree:
 | Path | What it is | Runs where |
 |------|-----------|-----------|
 | `extension/` | Chrome extension (Manifest V3), vanilla JS, no build step. Injects an *Extract Callings* button on LCR and hosts the callings-table page + *Import into Calling Sheet* flow. Also adds a *Copy Salvation and Exaltation Metrics* button on the quarterly-report page (standalone, unrelated to the calling-sheet pipeline). | Chrome |
-| `calling_sheet/` | Google Apps Script web app, managed with `clasp`. Exposes `doGet` / `doPost` endpoints consumed by the extension. | Apps Script runtime |
+| `calling_sheet/` | Google Apps Script web app, managed with `clasp`. The extension calls its `doPost` endpoints (`snapshot`, `apply`); `doGet` serves `snapshot` too, kept for debugging and backward compatibility. | Apps Script runtime |
 | `email_forwarding_sync/` | Single-file Apps Script, run daily by time-based triggers. Reads the same ward tabs `calling_sheet/` writes and mirrors each row's column-B forwarding address into a Google Group whose members are that row's column E+ emails. No direct link to the extension. | Apps Script runtime |
 | `doc/` | All documentation + the **single** repo-wide `CHANGELOG.md`. | — |
 
@@ -117,13 +117,14 @@ A second, independent content-script entry lives alongside it:
   picker is a multi-select whose checkbox values are unit numbers
   (`getSelectedUnitNumbers`). `refreshButtonState` enables the button
   only when one unit is ticked and `unitOrgsByUnit` has its payload;
-  grey = nothing extractable selected, faded red = loading. LCR caches
+  grey = not exactly one unit selected, or the unit failed to load (the
+  label says which); faded red = loading. LCR caches
   per unit and server-renders the initial stake, so when no request
   shows up the content script self-fetches `/mlt/api/orgs?unitNumber=`.
 - **`extractUnitName` is fragile.** It's a DOM-shape traversal rooted
   at the *Filter Results* input. If LCR's DOM changes, this returns
-  `"Unknown Unit"` and the new tab title is empty. First place to look
-  for that regression.
+  `"Unknown Unit"`, which becomes the new tab's title and ward name.
+  First place to look for that regression.
 - **`SYSTEM_FILTERS` are re-synced from code on load.** Editing the
   array in `generated-table-script.js` propagates to users on their
   next load. User filters are never overwritten.
@@ -222,6 +223,35 @@ is a loading error.
 - **Single changelog rule applies here too.** Don't add a
   `calling_sheet/CHANGELOG.md`.
 
+## `email_forwarding_sync/`
+
+One Apps Script file, `email_forwarding_sync.gs`. Triggers, setup, and
+the manually-run entry points are in
+[`email_forwarding_sync/README.md`](./email_forwarding_sync/README.md).
+
+### Conventions and gotchas (email_forwarding_sync)
+
+- **Deployed by pasting.** Nothing keeps the repo and the Apps Script
+  editor in step. Paste repo changes into the editor, and copy any edit
+  made in the editor back here.
+- **It shares no code with `calling_sheet/`.** It is a separate Apps
+  Script project with its own `EXPECTED_WARD_HEADERS` /
+  `verifyWardTabHeaders` (also in `Snapshot.gs`) and its own
+  `[GoogleAccount: …]` parser, `addEmailToGroup` (also in
+  `EmailMerge.gs` and `callings-sheet-import.js`). Change the copies
+  together.
+- **Every tab is a ward tab unless listed in `SHEETS_TO_IGNORE`.** The
+  list is exact names; a leading `_` is not enough. A new bookkeeping
+  tab that isn't listed fails the header check, which aborts the whole
+  sync.
+- **Gmail addresses: strip `+tag`, compare without dots.** Google Groups
+  refuses `+tag` addresses, so `Group.addMember` strips the tag. Google
+  may store a member with different dots than the sheet has, so
+  `memberKey` ignores dots (and treats `googlemail.com` as `gmail.com`)
+  for comparison only; addresses are sent to Google with their dots.
+  Compare members through `hasMember` / `isNoEmailMember`, never `===`,
+  or the sync removes and re-adds them on every run.
+
 ## `doc/`
 
 All documentation is plain Markdown with a relative-path link structure
@@ -238,6 +268,8 @@ Entries are kept under ~400 lines.
   after edits.
 - **To test the Apps Script:** `clasp push` from `calling_sheet/`, then
   either run functions in the editor or hit the web app URL with curl.
+- **To deploy the group sync:** paste `email_forwarding_sync.gs` into its
+  Apps Script project.
 - **To ship a change:** commit and include a `doc/CHANGELOG.md` entry.
   Non-negotiable.
 

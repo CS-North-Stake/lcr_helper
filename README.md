@@ -4,12 +4,13 @@ Tools for ward and stake leaders who use
 [Leader and Clerk Resources](https://lcr.churchofjesuschrist.org/) (LCR),
 the online system of The Church of Jesus Christ of Latter-day Saints.
 
-The repository contains three subsystems that work together:
+The repository contains three subsystems plus shared documentation:
 
 | Path | What it is |
 |------|------------|
 | [`extension/`](./extension/) | Chrome extension (Manifest V3). Injects an "Extract Callings" button on the LCR Callings by Organization page; opens a standalone filterable/exportable callings table in a new tab. Also hosts the "Import into Calling Sheet" flow, and a "Copy Salvation and Exaltation Metrics" button on the Ward Quarterly Report page. |
 | [`calling_sheet/`](./calling_sheet/) | Google Apps Script web app (managed with `clasp`). Exposes `doGet` / `doPost` endpoints that the extension calls to read and write the "Email Forwarding Addresses" Google Sheet. |
+| [`email_forwarding_sync/`](./email_forwarding_sync/) | Google Apps Script run daily by triggers. Mirrors each row of that sheet into a Google Group: the Forwarding Email is the group, the row's personal emails are its members. |
 | [`doc/`](./doc/) | All repo documentation: architecture, setup, algorithms, changelog. |
 
 ## Quick tour
@@ -21,7 +22,9 @@ The repository contains three subsystems that work together:
   then subsystem-specific docs:
   [`extension/`](./extension/) has its own README-free tree; see
   [`CLAUDE.md`](./CLAUDE.md) for a code tour.
-  [`calling_sheet/README.md`](./calling_sheet/README.md) covers deployment.
+  [`calling_sheet/README.md`](./calling_sheet/README.md) and
+  [`email_forwarding_sync/README.md`](./email_forwarding_sync/README.md)
+  cover deployment.
 - **History** — every meaningful change lands in
   [`doc/CHANGELOG.md`](./doc/CHANGELOG.md).
 
@@ -56,11 +59,12 @@ and [`doc/extension-config.md`](./doc/extension-config.md).
 
 ```
 lcr_helper/
-├── extension/          Chrome extension source (vanilla JS, no build step)
-├── calling_sheet/      Apps Script project (managed via clasp)
-├── doc/                Markdown documentation + CHANGELOG
-├── CLAUDE.md           Agent-oriented codebase guide
-└── README.md           This file
+├── extension/              Chrome extension source (vanilla JS, no build step)
+├── calling_sheet/          Apps Script project (managed via clasp)
+├── email_forwarding_sync/  Apps Script project (pasted into the editor)
+├── doc/                    Markdown documentation + CHANGELOG
+├── CLAUDE.md               Agent-oriented codebase guide
+└── README.md               This file
 ```
 
 ## License

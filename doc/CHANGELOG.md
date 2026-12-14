@@ -7,6 +7,26 @@ Entries are grouped by date; newest first. Each bullet names the
 subsystem touched (`extension/`, `calling_sheet/`, `doc/`, or root) and
 describes the change in one line.
 
+## 2026-12-14 — documentation refresh — extension version 1.4.0.8
+
+Documentation and comments only; no behavior changes.
+
+- Root `CLAUDE.md`: add an `email_forwarding_sync/` section (paste
+  deployment, duplicated header check and annotation parser,
+  `SHEETS_TO_IGNORE`, Gmail address rules). Correct the `doGet` /
+  `doPost` description, the grey-button states, and the tab title when
+  `extractUnitName` fails.
+- Root `README.md`: add `email_forwarding_sync/` to the subsystem table,
+  quick tour, and layout.
+- `calling_sheet/README.md`: drop the `webapp` settings that
+  `appsscript.json` doesn't have.
+- `calling_sheet/Apply.gs`, `calling_sheet/Snapshot.gs`: comments now say
+  column D is written when an operation carries `new_name`.
+- `email_forwarding_sync/README.md`: tabs are skipped by exact name in
+  `SHEETS_TO_IGNORE`, not by a leading `_`.
+- `extension/content-script.js`: correct the `extractUnitName` comment.
+- `extension/manifest.json`: version 1.4.0.8.
+
 ## 2026-12-09 — Gmail +tag addresses in group sync
 
 Google Groups refuses a Gmail address with a `+tag`

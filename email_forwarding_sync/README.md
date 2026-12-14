@@ -107,9 +107,10 @@ column as an email and silently add the wrong members to the wrong
 Groups — much worse than failing the cron. The Name column itself is
 not *read* by this script; only its header is verified.
 
-Tabs whose name starts with `_` (`_config`, `_position_overrides`,
-`_log`) or that match other bookkeeping names (`HISTORY`, `ERRORS`,
-`Indexers`, `Instructions`, `Emails Sent`) are skipped.
+Tabs named in `SHEETS_TO_IGNORE` (`_config`, `_position_overrides`,
+`_log`, `HISTORY`, `ERRORS`, `Indexers`, `Instructions`, `Emails Sent`)
+are skipped. The match is on the exact name, so add any new non-ward tab
+to that list or its header check will abort the sync.
 
 ## Group settings
 

@@ -286,8 +286,8 @@ async function fetchMemberEmails(callings) {
  * Pulls the ward/branch name off the LCR orgs page by walking up from the
  * "Filter Results" input to an unclassed wrapper div, then reading a
  * button sibling. The LCR DOM shape this depends on is fragile — if LCR
- * restructures it, this returns "Unknown Unit" and the new tab's title
- * will be blank. That's the first thing to check when the title breaks.
+ * restructures it, this returns "Unknown Unit", which becomes the new
+ * tab's title. That's the first thing to check when the title breaks.
  *
  * @returns {string} The ward name, or "Unknown Unit" if not found.
  */

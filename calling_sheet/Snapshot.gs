@@ -6,9 +6,9 @@
 var ORG_COLUMN = 1;          // column A
 var FWD_COLUMN = 2;          // column B
 var POS_COLUMN = 3;          // column C
-var NAME_COLUMN = 4;         // column D — reserved (human-readable name);
-                             // this script does not read it, but writes
-                             // must never touch it.
+var NAME_COLUMN = 4;         // column D — human-readable name; returned in
+                             // the snapshot, written by Apply.gs only
+                             // when an operation carries `new_name`.
 var FIRST_EMAIL_COLUMN = 5;  // column E — first writable column
 
 // Required row-1 headers on every per-ward tab. Verified before every

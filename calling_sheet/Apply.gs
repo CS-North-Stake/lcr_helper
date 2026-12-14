@@ -1,8 +1,9 @@
 /**
  * Applies user-approved email operations to a ward tab. Columns A, B,
- * C, and D are never touched — writes always start at column E
+ * and C are never touched. Email writes start at column E
  * (FIRST_EMAIL_COLUMN defined in Snapshot.gs). Column D holds the
- * human-readable Name and is intentionally skipped.
+ * human-readable Name and is written only when an operation carries
+ * `new_name`.
  *
  * See doc/architecture.md for the wire format and doc/email-merge-
  * algorithm.md for the sanity check semantics.
